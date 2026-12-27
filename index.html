@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<!-- saved from url=(0054)file:///C:/Users/bemne/OneDrive/Desktop/SLC/index.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sidaamu Afoo Academy | Sidaamu Afoo Rosaancho</title>
+<style>
+:root{
+ --green:#145b3b;--dark:#103c2b;--gold:#e9bd55;
+ --cream:#f5f7f1;--white:#fff;--text:#26382e;
+ --muted:#6a796f;--light:#e8f2e9;--line:#dce6dc;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--text);font-family:Arial,sans-serif}
+.sidebar{
+ position:fixed;left:0;top:0;width:255px;height:100vh;
+ background:var(--dark);color:white;padding:22px 14px;
+ overflow-y:auto;z-index:20
+}
+.brand{padding:10px 12px 20px;border-bottom:1px solid #ffffff30}
+.brand h2{margin:0;font-size:24px;color:white}
+.brand h2 span{color:var(--gold)}
+.brand p{color:#c5dfcf;font-size:12px;line-height:1.6}
+.nav-title{color:#a8c8b5;font-size:11px;letter-spacing:1.5px;margin:23px 12px 8px}
+.nav-btn{
+ width:100%;display:block;text-align:left;padding:12px;
+ margin:3px 0;border:0;border-radius:7px;background:transparent;
+ color:#eaf4ed;cursor:pointer;font-size:14px
+}
+.nav-btn:hover,.nav-btn.active{background:#23734c;color:white}
+.main{margin-left:255px;padding:27px;min-height:100vh}
+.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
+.topbar h1{color:var(--dark);font-size:24px;margin:0}
+.page{display:none;max-width:1150px;margin:auto}
+.page.active{display:block}
+.hero{
+ background:linear-gradient(120deg,#103c2b,#23734c);
+ color:white;padding:35px;border-radius:16px;margin-bottom:22px
+}
+.hero h2{font-size:31px;margin:10px 0}
+.hero p{line-height:1.8;color:#e2f0e5;max-width:850px}
+.hero .sidama{font-size:17px;color:#f4d77e;font-weight:bold}
+.card,.panel,.lesson{
+ background:white;border:1px solid var(--line);border-radius:12px;
+ padding:20px;margin-bottom:15px;box-shadow:0 3px 12px #193b2008
+}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px;margin:18px 0}
+.card h3,.panel h3{color:var(--dark);margin-top:0}
+.card p,.panel p{line-height:1.7;color:var(--muted)}
+.card button{margin-top:8px}
+.btn{
+ display:inline-block;border:0;border-radius:7px;padding:11px 16px;
+ background:var(--green);color:white;cursor:pointer;text-decoration:none
+}
+.btn:hover{background:#0c432b}
+.btn.light{background:var(--light);color:var(--dark)}
+.small{font-size:12px;color:var(--muted)}
+.tag{font-size:12px;letter-spacing:2px;color:var(--gold);font-weight:bold}
+.section-title{color:var(--dark);margin:25px 0 12px}
+.lesson{padding:0;overflow:hidden}
+.lesson-head{
+ display:flex;justify-content:space-between;align-items:center;
+ width:100%;padding:17px 19px;background:white;border:0;
+ text-align:left;font-weight:bold;color:var(--dark);
+ cursor:pointer;font-size:15px
+}
+.lesson-head:hover{background:#f3f8f3}
+.lesson-body{display:none;padding:5px 20px 22px;line-height:1.75}
+.lesson.open .lesson-body{display:block}
+.lesson-body h4{color:var(--green);margin-bottom:5px}
+.info{background:#eaf4ed;padding:13px;border-left:4px solid var(--green);border-radius:5px;margin:13px 0}
+.note{background:#fff5da;padding:13px;border-left:4px solid var(--gold);border-radius:5px;margin:13px 0}
+.example{background:#f2f6f1;padding:14px;border-radius:8px;margin:12px 0}
+.example strong{color:var(--green)}
+input,textarea,select{
+ width:100%;padding:12px;border:1px solid #cbd9ce;
+ border-radius:7px;font-size:15px;margin:7px 0 13px
+}
+textarea{min-height:100px}
+table{width:100%;border-collapse:collapse;margin:13px 0;background:white}
+td,th{border:1px solid var(--line);padding:10px;text-align:left}
+th{background:var(--light);color:var(--dark)}
+.quiz{background:#f1f6f1;padding:15px;border-radius:9px;margin:13px 0}
+.result{font-weight:bold;margin-top:8px}
+iframe{
+ width:100%;height:650px;border:1px solid var(--line);
+ border-radius:10px;background:white
+}
+iframe.large{height:800px}
+.external{
+ display:inline-block;margin:8px 0;color:var(--green);
+ font-weight:bold
+}
+.progress{height:9px;border-radius:20px;background:#e4eae4;overflow:hidden}
+.progress span{display:block;height:100%;width:0;background:var(--green)}
+footer{text-align:center;color:var(--muted);padding:28px;font-size:13px}
+@media(max-width:800px){
+ .sidebar{position:relative;width:100%;height:auto;padding:12px}
+ .brand{padding:5px 8px 12px}
+ .brand h2{font-size:20px}
+ .nav-title{margin:13px 8px 5px}
+ .nav-btn{display:inline-block;width:auto;padding:9px;margin:2px;font-size:12px}
+ .main{margin:0;padding:14px}
+ .hero{padding:24px}
+ .hero h2{font-size:25px}
+ .topbar h1{font-size:20px}
+ iframe{height:650px}
+}
+</style>
+</head>
+<body>
+
+<aside class="sidebar">
+ <div class="brand">
+  <h2><span>SIDAA</span>MU AFOO</h2>
+  <p>Sidaamu Afoo Rosaancho<br>Learn • Practice • Preserve</p>
+  <p><strong>Keere!</strong> Welcome!</p>
+ </div>
+
+ <div class="nav-title">DANA / PAGES</div>
+ <button class="nav-btn" data-page="home">⌂ &nbsp; Fultote / Home</button>
+ <button class="nav-btn" data-page="speaking">◉ &nbsp; Speaking / Haasawa</button>
+ <button class="nav-btn" data-page="listening">♫ &nbsp; Listening / Macciishsha</button>
+ <button class="nav-btn" data-page="reading">▤ &nbsp; Reading / Nabbawa</button>
+ <button class="nav-btn" data-page="writing">✎ &nbsp; Writing / Borreessa</button>
+
+ <div class="nav-title">AFI ROSO / LANGUAGE</div>
+ <button class="nav-btn" data-page="grammar">▣ &nbsp; Grammar / Seera</button>
+ <button class="nav-btn active" data-page="vocabulary">▤ &nbsp; Vocabulary / Qaale</button>
+ <button class="nav-btn" data-page="dictionary">📖 &nbsp; Dictionary / Qaale</button>
+ <button class="nav-btn" data-page="practice">✓ &nbsp; Practice / Shaakisha</button>
+
+ <div class="nav-title">SIDAMA CULTURE</div>
+ <button class="nav-btn" data-page="culture">◇ &nbsp; Sidama Culture</button>
+ <button class="nav-btn" data-page="about">ⓘ &nbsp; About / Konni</button>
+</aside>
+
+<main class="main">
+ <div class="topbar">
+  <h1 id="pageTitle">Qaale / Vocabulary</h1>
+ </div>
+
+ <!-- HOME -->
+ <section class="page" id="home">
+  <div class="hero">
+   <div class="tag">SIDAAМU AFOO ROSA</div>
+   <h2>Keere! Sidaamu Afoo Rosaancho!</h2>
+   <p>Welcome to the Sidaamu Afoo Learning Academy. Learn the language through speaking, listening, reading, writing, grammar and vocabulary. Discover Sidama culture and traditions.</p>
+   <p class="sidama">Sidaamu Afoo afu rosate, assate, hasawate!</p>
+   <button class="btn" onclick="showPage('grammar')">Start Grammar</button>
+   <button class="btn light" onclick="showPage('vocabulary')">Learn Words</button>
+  </div>
+
+  <div class="cards">
+   <div class="card"><h3>Haasawa</h3><p>Speaking practice and conversation.</p><button class="btn" onclick="showPage('speaking')">Open</button></div>
+   <div class="card"><h3>Macciishsha</h3><p>Listening and understanding.</p><button class="btn" onclick="showPage('listening')">Open</button></div>
+   <div class="card"><h3>Nabbawa</h3><p>Reading words and passages.</p><button class="btn" onclick="showPage('reading')">Open</button></div>
+   <div class="card"><h3>Borreessa</h3><p>Writing and spelling practice.</p><button class="btn" onclick="showPage('writing')">Open</button></div>
+   <div class="card"><h3>Seera</h3><p>Grammar lessons and sentence patterns.</p><button class="btn" onclick="showPage('grammar')">Open</button></div>
+   <div class="card"><h3>Qaale</h3><p>Vocabulary and useful expressions.</p><button class="btn" onclick="showPage('vocabulary')">Open</button></div>
+  </div>
+
+  <div class="panel">
+   <h3>Learning progress</h3>
+   <p>Start learning and complete your lessons.</p>
+   <div class="progress"><span id="homeProgress" style="width: 0%;"></span></div>
+   <p id="homeProgressText" class="small">0 of 24 grammar lessons completed.</p>
+  </div>
+
+  <div class="panel">
+   <h3>Useful Sidaamu Afoo expressions</h3>
+   <table>
+    <tbody><tr><th>Sidaamu Afoo</th><th>English</th></tr>
+    <tr><td>Keere!</td><td>Greeting / being well</td></tr>
+    <tr><td>Hiitto?</td><td>How?</td></tr>
+    <tr><td>Ane / Ani</td><td>I / me</td></tr>
+    <tr><td>Su'maa</td><td>Name</td></tr>
+    <tr><td>Afo</td><td>Language / speech</td></tr>
+    <tr><td>Mite</td><td>One</td></tr>
+    <tr><td>Lame</td><td>Two</td></tr>
+    <tr><td>Sase</td><td>Three</td></tr>
+   </tbody></table>
+   <p class="small">Starter expressions and words should be checked against local usage and pronunciation.</p>
+  </div>
+ </section>
+
+ <!-- SPEAKING -->
+ <section class="page" id="speaking">
+  <div class="hero"><div class="tag">HAASAWA</div><h2>Speaking / Haasawa</h2><p>Practice speaking Sidaamu Afoo every day. Use these activities with classmates, family members and fluent speakers.</p></div>
+  <div class="panel">
+   <h3>Lesson 1: Self introduction</h3>
+   <p>Practice introducing yourself.</p>
+   <div class="example"><strong>Ane su’mi Gaacheenooti.</strong><br>My name is Gaacheeno.</div>
+   <div class="example"><strong>Ane su’mi Laalooti.</strong><br>My name is Laalo.</div>
+   <p>Change the name to your own name. Practice saying it aloud.</p>
+  </div>
+  <div class="panel">
+   <h3>Lesson 2: Talking about family</h3>
+   <p>Practice telling someone about your family.</p>
+   <div class="example"><strong>Maate nooe.</strong><br>I have a family.</div>
+   <div class="example"><strong>Lame ooso nooe.</strong><br>I have two children.</div>
+   <p>Prepare a short introduction about your family.</p>
+  </div>
+  <div class="panel">
+   <h3>Lesson 3: Talking about school</h3>
+   <p>Talk about your school, teacher, classmates and learning activities.</p>
+   <p>Practice with a partner: introduce yourself, say that you are a student, and talk about the subjects you study.</p>
+  </div>
+  <div class="panel">
+   <h3>Speaking challenge</h3>
+   <p>Speak for one minute about your home, family, school or community. Record yourself and ask a fluent speaker to correct your pronunciation.</p>
+  </div>
+ </section>
+
+ <!-- LISTENING -->
+ <section class="page" id="listening">
+  <div class="hero"><div class="tag">MACCIISHsha</div><h2>Listening / Macciishsha</h2><p>Listen carefully, understand the meaning and repeat what you hear.</p></div>
+  <div class="panel">
+   <h3>Listening lesson: Family</h3>
+   <p>Ask a fluent speaker to read a short passage about their family.</p>
+   <ol><li>Listen without writing.</li><li>Listen again and write the family words you hear.</li><li>Identify who is speaking.</li><li>Summarize the passage.</li></ol>
+  </div>
+  <div class="panel">
+   <h3>Listening lesson: School</h3>
+   <p>Listen to a teacher describing a classroom. Identify the school objects, people and activities mentioned.</p>
+  </div>
+  <div class="panel">
+   <h3>Listening answer notebook</h3>
+   <textarea placeholder="Write the words and sentences you hear..."></textarea>
+   <p class="small">Verified Sidaamu Afoo audio recordings should be added by a fluent speaker. Your browser may not have a Sidaamu Afoo speech voice.</p>
+  </div>
+ </section>
+
+ <!-- READING -->
+ <section class="page" id="reading">
+  <div class="hero"><div class="tag">NABBAWA</div><h2>Reading / Nabbawa</h2><p>Read Sidaamu Afoo words, sentences, paragraphs and stories.</p></div>
+  <div class="panel">
+   <h3>Reading lesson 1: Words</h3>
+   <p>Read the following documented words:</p>
+   <table>
+    <tbody><tr><th>Sidaamu Afoo</th><th>English</th></tr>
+    <tr><td>mite</td><td>one</td></tr>
+    <tr><td>lame</td><td>two</td></tr>
+    <tr><td>sase</td><td>three</td></tr>
+    <tr><td>agana</td><td>moon</td></tr>
+    <tr><td>arriššo</td><td>sun</td></tr>
+    <tr><td>giira</td><td>fire</td></tr>
+    <tr><td>waa</td><td>water</td></tr>
+   </tbody></table>
+  </div>
+  <div class="panel">
+   <h3>Reading lesson 2: Sentence structure</h3>
+   <div class="example"><strong>beetto tima it-tú.</strong><br>The girl ate bread.</div>
+   <p>Subject: beetto (girl). Object: tima (bread). Verb: it-tú (ate).</p>
+   <p>Read the sentence and identify the subject, object and verb.</p>
+  </div>
+  <div class="panel">
+   <h3>Reading assignment</h3>
+   <p>Choose a Sidaamu Afoo story or textbook passage. Read it aloud, identify unfamiliar words and write a short summary.</p>
+   <textarea placeholder="Write your reading notes here..."></textarea>
+  </div>
+ </section>
+
+ <!-- WRITING -->
+ <section class="page" id="writing">
+  <div class="hero"><div class="tag">BORREESSA</div><h2>Writing / Borreessa</h2><p>Practice spelling, sentence formation, paragraphs and compositions.</p></div>
+  <div class="panel">
+   <h3>Lesson 1: Writing words</h3>
+   <p>Copy new vocabulary into your notebook. Write the word, its meaning and one sentence using it.</p>
+   <textarea placeholder="Write Sidaamu Afoo words here..."></textarea>
+  </div>
+  <div class="panel">
+   <h3>Lesson 2: Writing sentences</h3>
+   <p>Study the usual Sidaama Subject–Object–Verb order.</p>
+   <div class="example"><strong>Subject + Object + Verb</strong><br>beetto + tima + it-tú<br>The girl ate bread.</div>
+  </div>
+  <div class="panel">
+   <h3>Writing assignment: My community</h3>
+   <p>Write a paragraph about your community, family, school and culture in Sidaamu Afoo.</p>
+   <textarea placeholder="Sidaamu Afoo giddo borreessi..."></textarea>
+  </div>
+ </section>
+
+ <!-- GRAMMAR -->
+ <section class="page" id="grammar">
+  <div class="hero">
+   <div class="tag">SIDAAМU AFOO SEERA</div>
+   <h2>Complete Grammar Learning</h2>
+   <p>Study how Sidaamu Afoo words are formed and how sentences work. Each lesson includes explanations, patterns, examples and exercises.</p>
+  </div>
+
+  <div class="panel">
+   <h3>Grammar course progress</h3>
+   <div class="progress"><span id="grammarProgress" style="width: 0%;"></span></div>
+   <p id="grammarProgressText" class="small">0 of 24 grammar lessons completed.</p>
+  </div>
+
+  <div class="panel">
+   <label for="grammarSearch">Search grammar lessons</label>
+   <input id="grammarSearch" oninput="searchGrammar()" placeholder="Search nouns, verbs, pronouns, questions...">
+  </div>
+
+  <div id="grammarLessons">
+   <div class="lesson"><button class="lesson-head" onclick="toggle(this)">1. Afu / Sounds and alphabet <span>＋</span></button><div class="lesson-body">
+    <h4>Vowels</h4>
+    <p>Sidaamu Afoo has five basic vowel qualities: a, e, i, o and u. Each has a long counterpart.</p>
+    <table><tbody><tr><th>Short</th><th>Long</th></tr><tr><td>a</td><td>aa</td></tr><tr><td>e</td><td>ee</td></tr><tr><td>i</td><td>ii</td></tr><tr><td>o</td><td>oo</td></tr><tr><td>u</td><td>uu</td></tr></tbody></table>
+    <h4>Consonants</h4>
+    <p>Learn the consonant sounds and distinguish plain consonants from glottalized sounds. Some spelling conventions use digraphs such as dh, sh and ny.</p>
+    <h4>Length and pitch</h4>
+    <p>Vowel length, consonant length and pitch can distinguish words or grammatical forms. Listen to native speakers carefully.</p>
+    <div class="quiz"><p>How many basic vowel qualities?</p><button class="btn light" onclick="answer(this,true)">Five</button><button class="btn light" onclick="answer(this,false)">Three</button><div class="result"></div></div>
+   <button class="btn light" style="margin-top: 12px;">Mark lesson complete</button></div></div>
+
+   <div class="lesson"><button class="lesson-head" onclick="toggle(this)">2. Maqaa / Nouns <span>＋</span></button><div class="lesson-body">
+    <h4>What is a noun?</h4><p>A noun names a person, place, object, animal or idea.</p>
+    <h4>Noun categories</h4><ul><li>People and family members.</li><li>Places and communities.</li><li>Animals and plants.</li><li>Food and objects.</li><li>Abstract ideas and qualities.</li></ul>
+    <h4>Gender and number</h4><p>Sidaama nouns have grammatical gender and number distinctions. Number marking is not always a simple English-style singular/plural change. Linguistic descriptions identify basic, singulative and plurative forms.</p>
+    <div class="note">Important: Learn each noun together with its attested singular and plural forms.</div>
+    <p><strong>Exercise:</strong> Write five nouns about family and five about school. Ask a fluent speaker to check their forms.</p>
+   <button class="btn light" style="margin-top: 12px;">Mark lesson complete</button></div></div>
+
+   <div class="lesson"><button class="lesson-head" onclick="toggle(this)">3. Noun number / Singular and plural <span>＋</span></button><div class="lesson-body">
+    <p>Sidaama number marking is complex. Research identifies three formal categories: basic form, singulative and plurative.</p>
+    <ul><li><strong>Basic form:</strong> not specifically marked for number.</li><li><strong>Singulative:</strong> identifies one referent in certain noun classes.</li><li><strong>Plurative:</strong> identifies multiple referents.</li></ul>
+    <p>Some nouns are inherently singular or plural. Some can refer to one or more entities without changing their basic form.</p>
+    <div class="note">Do not add one plural ending to every noun. Different noun classes use different patterns.</div>
+    <p><strong>Exercise:</strong> Find five singular/plural pairs in a Sidaama dictionary and identify the ending or pattern.</p>
+   <button class="btn light" style="margin-top: 12px;">Mark lesson complete</button></div></div>
+
+   <div class="lesson"><button class="lesson-head" onclick="toggle(this)">4. Case marking / Noun roles <span>＋</span></button><div class="lesson-body">
+    <p>Case indicates how a noun relates to the verb or other parts of a sentence.</p>
+    <table><tbody><tr><th>Case</th><th>Function</th></tr><tr><td>Nominative</td><td>Subject role</td></tr><tr><td>Accusative</td><td>Direct object role</td></tr><tr><td>Genitive</td><td>Possession and relationships</td></tr><tr><td>Dative–locative</td><td>Recipient or location</td></tr><tr><td>Allative</td><td>Direction or goal</td></tr><tr><td>Ablative–instrumental</td><td>Source or means</td></tr><tr><td>Oblique</td><td>Other grammatical environments</td></tr></tbody></table>
+    <p>Some case forms use suffixes. Others involve pitch marking or combinations of morphological features.</p>
+    <p><strong>Exercise:</strong> Identify the subject and object in a sentence from a Sidaama text.</p>
+   <button class="btn light" style="margin-top: 12px;">Mark lesson complete</button></div></div>
+
+   <div class="lesson"><button class="lesson-head" onclick="toggle(this)">5. Personal pronouns <span>＋</span></button><div class="lesson-body">
+    <p>Pronouns refer to people or things without repeating their names.</p>
+    <ul><li>First person: speaker.</li><li>Second person: listener.</li><li>Third person: another person or group.</li><li>Singular and plural forms.</li><li>Gender distinctions in relevant forms.</li></ul>
+    <p>Subject and object pronouns can have different case forms. Subject pronouns may also be omitted when the verb already indicates the subject.</p>
+    <div class="example"><strong>Ane / Ani</strong> — I / me (documented forms; usage depends on grammatical context).</div>
+    <p><strong>Exercise:</strong> Make a pronoun chart with a fluent speaker, including subject, object and possessive forms.</p>
+   <button class="btn light" style="margin-top: 12px;">Mark lesson complete</button></div></div>
+
+   <div class="lesson"><button class="lesson-head" onclick="toggle(this)">6. Possessive forms and genitives <span>＋</span></button><div class="lesson-body">
+    <p>Possessive expressions show ownership and relationships: family relationships, objects belonging to someone, and relationships between nouns.</p>
+    <p>Sidaama uses genitive case marking and possessive forms. A genitive noun or pronoun can occur before the noun it relates to.</p>
+    <div class="info">Learning task: Collect examples meaning “my family”, “the teacher's book” and “the student's school” from a verified source.</div>
+    <p><strong>Exercise:</strong> Write three possessive expressions in Sidaamu Afoo and explain who owns each item.</p>
+   <button class="btn light" style="margin-top: 12px;">Mark lesson complete</button></div></div>
+
+   <div class="lesson"><button class="lesson-head" onclick="toggle(this)">7. Verbs and verb roots <span>＋</span></button><div class="lesson-body">
+    <p>A verb describes an action, event or state. Sidaama verbs use roots and inflected forms.</p>
+    <ul><li>Verb root: central lexical meaning.</li><li>Suffixes: grammatical information added to a form.</li><li>Subject agreement: person, number and sometimes gender.</li><li>Aspect and mood: how an event is viewed or presented.</li></ul>
+    <p>Learn verbs in full sentences, not as isolated translations.</p>
+    <p><strong>Practice:</strong> Collect forms for eat, drink, come, go, write, listen, speak and learn from a reliable Sidaama lesson.</p>
+   <button class="btn light" style="margin-top: 12px;">Mark lesson complete</button></div></div>
+
+   <div class="lesson"><button class="lesson-head" onclick="toggle(this)">8. Subject agreement <span>＋</span></button><div class="lesson-body">
+    <p>Finite verbs can indicate features of their subjects, including person, number and gender.</p>
+    <p>The verb form may change depending on whether the subject is first, second or third person, singular or plural, and in relevant contexts masculine or feminine.</p>
+    <div class="note">Agreement endings are not interchangeable. Study them with a particular verb and real example sentences.</div>
+    <p><strong>Practice:</strong> Compare the forms of one verb with different subjects. Write down the differences.</p>
+   <button class="btn light" style="margin-top: 12px;">Mark lesson complete</button></div></div>
+
+   <div class="lesson"><button class="lesson-head" onclick="toggle(this)">9. Present and habitual meaning <span>＋</span></button><div class="lesson-body">
+    <p>Present-related forms can express habitual or general situations. The exact interpretation depends on the verb form and context.</p>
+    <ul><li>Daily routines.</li><li>Repeated actions.</li><li>General facts.</li><li>Regular activities.</li></ul>
+    <p>Practice themes: school attendance, family routines, farming activities and daily meals.</p>
+    <p><strong>Exercise:</strong> Write five sentences about activities you do regularly. Have them checked by a fluent speaker.</p>
+   <button class="btn light" style="margin-top: 12px;">Mark lesson complete</button></div></div>
+
+   <div class="lesson"><button class="lesson-head" onclick="toggle(this)">10. Continuous and progressive actions <span>＋</span></button><div class="lesson-body">
+    <p>Continuous or progressive meanings describe activities that are ongoing. Learn the relevant Sidaama verb forms from actual examples.</p>
+    <ul><li>Someone is reading.</li><li>A student is writing.</li><li>A person is working.</li><li>Children are playing.</li></ul>
+    <p><strong>Exercise:</strong> Describe what three people are doing now in Sidaamu Afoo.</p>
+   <button class="btn light" style="margin-top: 12px;">Mark lesson complete</button></div></div>
+
+   <div class="lesson"><button class="lesson-head" onclick="toggle(this)">11. Past and completed actions <span>＋</span></button><div class="lesson-body">
+    <p>Sidaama distinguishes aspectual forms including recent perfect and distant perfect. These forms express completed events with different temporal interpretations.</p>
+    <p>Learn the actual verb endings and subject marking from the examples in the grammar reference.</p>
+    <p><strong>Practice:</strong> Tell a short story about what you did yesterday. Ask a fluent speaker to correct the verb forms.</p>
+   <button class="btn light" style="margin-top: 12px;">Mark lesson complete</button></div></div>
+
+   <div class="lesson"><button class="lesson-head" onclick="toggle(this)">12. Future and intention <span>＋</span></button><div class="lesson-body">
+    <p>Future-related meanings can be expressed through imperfective forms and context. Learn how speakers express plans, expectations and intentions.</p>
+    <p>Practice themes: tomorrow's school activities, future plans, visiting relatives and farming plans.</p>
+    <p><strong>Exercise:</strong> Write three things you plan to do tomorrow in Sidaamu Afoo.</p>
+   <button class="btn light" style="margin-top: 12px;">Mark lesson complete</button></div></div>
+
+   <div class="lesson"><button class="lesson-head" onclick="toggle(this)">13. Negation / Saying no <span>＋</span></button><div class="lesson-body">
+    <p>Negation changes an affirmative statement into a negative one.</p>
+    <p>A documented main-clause negative proclitic is <strong>di=</strong>. Subordinate clauses can use different negative forms, including <strong>-kki</strong>.</p>
+    <div class="note">di= is a negative element attached to a following form. Learn the complete construction from verified examples.</div>
+    <p><strong>Practice:</strong> Find three negative sentences and identify the negative element.</p>
+   <button class="btn light" style="margin-top: 12px;">Mark lesson complete</button></div></div>
+
+   <div class="lesson"><button class="lesson-head" onclick="toggle(this)">14. Questions and question words <span>＋</span></button><div class="lesson-body">
+    <p>Questions request information or confirmation.</p>
+    <ul><li>Yes/no questions.</li><li>Questions about people.</li><li>Questions about places.</li><li>Questions about time.</li><li>Questions about things and actions.</li></ul>
+    <p>Learn the Sidaama question words and their position in sentences from verified dialogues.</p>
+    <p><strong>Practice:</strong> Prepare five questions about family, school, work, time and location.</p>
+   <button class="btn light" style="margin-top: 12px;">Mark lesson complete</button></div></div>
+
+   <div class="lesson"><button class="lesson-head" onclick="toggle(this)">15. Adjectives and descriptions <span>＋</span></button><div class="lesson-body">
+    <p>Adjectives describe nouns. Sidaama adjectives can show case, gender and number agreement.</p>
+    <p>Many descriptive meanings are expressed through verb-derived forms and relative constructions rather than a large class of basic adjectives.</p>
+    <p>Modifiers generally occur before the nouns they modify.</p>
+    <p><strong>Practice:</strong> Describe a house, person, school and landscape using verified Sidaama expressions.</p>
+   <button class="btn light" style="margin-top: 12px;">Mark lesson complete</button></div></div>
+
+   <div class="lesson"><button class="lesson-head" onclick="toggle(this)">16. Adverbs and postpositions <span>＋</span></button><div class="lesson-body">
+    <p>Adverbs express time, manner and other circumstances. Sidaama uses postpositional phrases and subordinate clauses for many meanings that English expresses with adverbs or prepositions.</p>
+    <p>Postpositions occur after the noun phrase they relate to.</p>
+    <p><strong>Practice:</strong> Find examples of place, time and manner expressions in a Sidaama text.</p>
+   <button class="btn light" style="margin-top: 12px;">Mark lesson complete</button></div></div>
+
+   <div class="lesson"><button class="lesson-head" onclick="toggle(this)">17. Sentence order / SOV <span>＋</span></button><div class="lesson-body">
+    <p>The usual sentence order in Sidaama is Subject–Object–Verb.</p>
+    <div class="example"><strong>beetto tima it-tú.</strong><br>The girl ate bread.</div>
+    <p>Subject: beetto<br>Object: tima<br>Verb: it-tú</p>
+    <p>Modifiers generally precede the nouns they modify. Word order can vary in special contexts.</p>
+    <div class="quiz"><p>What is the usual sentence order?</p><button class="btn light" onclick="answer(this,true)">SOV</button><button class="btn light" onclick="answer(this,false)">SVO</button><div class="result"></div></div>
+   <button class="btn light" style="margin-top: 12px;">Mark lesson complete</button></div></div>
+
+   <div class="lesson"><button class="lesson-head" onclick="toggle(this)">18. Imperative and requests <span>＋</span></button><div class="lesson-body">
+    <p>Imperative forms are used for commands, instructions and requests. The way a request is expressed depends on politeness and social context.</p>
+    <p>Practice asking someone to read, write, listen, come or sit using forms checked by a fluent speaker.</p>
+    <p><strong>Practice:</strong> Write five classroom instructions in Sidaamu Afoo.</p>
+   <button class="btn light" style="margin-top: 12px;">Mark lesson complete</button></div></div>
+
+   <div class="lesson"><button class="lesson-head" onclick="toggle(this)">19. Noun phrases and determiners <span>＋</span></button><div class="lesson-body">
+    <p>A noun phrase is a group of words organized around a noun. It can include modifiers, genitives, demonstrative forms and number expressions.</p>
+    <p>Sidaama has noun-phrase clitics, which can help form noun phrases without repeating an understood noun.</p>
+    <p><strong>Practice:</strong> Find five noun phrases in a story. Identify the main noun and its modifiers.</p>
+   <button class="btn light" style="margin-top: 12px;">Mark lesson complete</button></div></div>
+
+   <div class="lesson"><button class="lesson-head" onclick="toggle(this)">20. Conjunctions and clause linking <span>＋</span></button><div class="lesson-body">
+    <p>Conjunctions and other clause-linking constructions connect words, phrases and clauses.</p>
+    <ul><li>Addition.</li><li>Contrast.</li><li>Reason.</li><li>Time relationships.</li><li>Conditions.</li></ul>
+    <p>Learn the actual linking forms from complete Sidaama sentences.</p>
+   <button class="btn light" style="margin-top: 12px;">Mark lesson complete</button></div></div>
+
+   <div class="lesson"><button class="lesson-head" onclick="toggle(this)">21. Converbs and subordinate clauses <span>＋</span></button><div class="lesson-body">
+    <p>A converb is a non-finite verb form that helps connect an action to another verb or clause. Sidaama converbs can show subject-related information.</p>
+    <p>Subordinate clauses can express time, reason, condition and other relationships.</p>
+    <p><strong>Practice:</strong> Find a sentence with two clauses and identify the main and subordinate clauses.</p>
+   <button class="btn light" style="margin-top: 12px;">Mark lesson complete</button></div></div>
+
+   <div class="lesson"><button class="lesson-head" onclick="toggle(this)">22. Relative clauses and complex sentences <span>＋</span></button><div class="lesson-body">
+    <p>A relative clause gives additional information about a noun. Complex sentences combine a main clause with one or more subordinate clauses.</p>
+    <p>Study how relative clauses occur before the nouns they describe in Sidaama.</p>
+    <p><strong>Practice:</strong> Find a relative clause in a Sidaama reading passage and explain what noun it describes.</p>
+   <button class="btn light" style="margin-top: 12px;">Mark lesson complete</button></div></div>
+
+   <div class="lesson"><button class="lesson-head" onclick="toggle(this)">23. Reported speech and focus <span>＋</span></button><div class="lesson-body">
+    <p>Reported speech communicates what someone said, asked or thought. Focus and topic marking help speakers organize information and emphasize parts of a sentence.</p>
+    <p>Learn these structures through dialogues, stories and examples from a grammar reference.</p>
+   <button class="btn light" style="margin-top: 12px;">Mark lesson complete</button></div></div>
+
+   <div class="lesson"><button class="lesson-head" onclick="toggle(this)">24. Grammar practice: Family, school and daily life <span>＋</span></button><div class="lesson-body">
+    <h4>Family</h4><p>Write sentences about your parents, brothers, sisters and children. Practice possessive forms and noun phrases.</p>
+    <h4>School</h4><p>Write sentences about a teacher, student, book, classroom and learning activities. Practice present, past and negative forms.</p>
+    <h4>Daily life</h4><p>Describe waking up, eating, working, travelling and resting. Practice habitual and continuous meanings.</p>
+    <h4>Nature</h4><p>Describe water, land, trees, animals and weather. Practice nouns and descriptive constructions.</p>
+   <button class="btn light" style="margin-top: 12px;">Mark lesson complete</button></div></div>
+  </div>
+ </section>
+
+ <!-- VOCABULARY -->
+ <section class="page active" id="vocabulary">
+  <div class="hero">
+   <div class="tag">SIDAAМU AFOO QAALE</div>
+   <h2>Vocabulary / Qaale</h2>
+   <p>Learn Sidaamu Afoo words by theme. The collections below connect to published Sidaamu Afoo vocabulary lessons containing hundreds of entries.</p>
+  </div>
+
+  <div class="note">
+   The linked vocabulary collections provide the Sidaamu Afoo words and English meanings. They are not invented translations. Use the source lessons to study pronunciation and local spelling.
+  </div>
+
+  <div class="cards">
+   <div class="card"><h3>1. Maate / Family</h3><p>46 vocabulary words about family members and relatives.</p><a class="btn" href="https://ethiolanguagebox.com/learn?from=English&amp;language=Sidaamu+Afoo&amp;topic=280" target="_blank">Open family words →</a></div>
+   <div class="card"><h3>2. Roso / School</h3><p>45 vocabulary words related to school and education.</p><a class="btn" href="https://ethiolanguagebox.com/learn?from=English&amp;language=Sidaamu+Afoo&amp;topic=289" target="_blank">Open school words →</a></div>
+   <div class="card"><h3>3. Lohu / Nature</h3><p>72 vocabulary words about natural things.</p><a class="btn" href="https://ethiolanguagebox.com/learn?from=English&amp;language=Sidaamu+Afoo&amp;topic=288" target="_blank">Open nature words →</a></div>
+   <div class="card"><h3>4. Sagalete / Food and drinks</h3><p>52 vocabulary words about food and drinks.</p><a class="btn" href="https://ethiolanguagebox.com/learn?from=English&amp;language=Sidaamu+Afoo&amp;topic=284" target="_blank">Open food words →</a></div>
+   <div class="card"><h3>5. Lamala / Numbers</h3><p>37 cardinal number words.</p><a class="btn" href="https://ethiolanguagebox.com/learn?from=English&amp;language=Sidaamu+Afoo&amp;topic=275" target="_blank">Open number words →</a></div>
+   <div class="card"><h3>6. Fruits and vegetables</h3><p>46 words about vegetables and fruits.</p><a class="btn" href="https://ethiolanguagebox.com/learn?from=English&amp;language=Sidaamu+Afoo&amp;topic=283" target="_blank">Open fruit and vegetable words →</a></div>
+   <div class="card"><h3>7. Animals and insects</h3><p>78 words about animals and insects.</p><a class="btn" href="https://ethiolanguagebox.com/learn?from=English&amp;language=Sidaamu+Afoo&amp;topic=295" target="_blank">Open animal words →</a></div>
+   <div class="card"><h3>8. Body parts</h3><p>Explore the vocabulary lessons about the human body.</p><a class="btn" href="https://ethiolanguagebox.com/learn?from=English&amp;language=Sidaamu+Afoo" target="_blank">Explore the vocabulary lessons →</a></div>
+   <div class="card"><h3>9. Clothes</h3><p>40 words about clothing.</p><a class="btn" href="https://ethiolanguagebox.com/learn?from=English&amp;language=Sidaamu+Afoo&amp;topic=286" target="_blank">Open clothing words →</a></div>
+   <div class="card"><h3>10. Numbers, dates and seasons</h3><p>48 words about days, months and seasons.</p><a class="btn" href="https://ethiolanguagebox.com/learn?from=English&amp;language=Sidaamu+Afoo&amp;topic=282" target="_blank">Open calendar words →</a></div>
+  </div>
+
+  <div class="panel">
+   <h3>Learn the vocabulary collections here</h3>
+   <p>Choose a collection to open its Sidaamu Afoo lesson inside the website.</p>
+   <select id="vocabSelect" onchange="loadVocabulary()">
+    <option value="280">Family and relatives — 46 words</option>
+    <option value="289">School — 45 words</option>
+    <option value="288">Nature — 72 words</option>
+    <option value="284">Food and drinks — 52 words</option>
+    <option value="275">Cardinal numbers — 37 words</option>
+    <option value="283">Fruits and vegetables — 46 words</option>
+    <option value="295">Animals and insects — 78 words</option>
+    <option value="286">Clothes — 40 words</option>
+    <option value="282">Days, months and seasons — 48 words</option>
+   </select>
+   <iframe id="vocabFrame" title="Sidaamu Afoo vocabulary lesson" src="./Sidaamu Afoo Academy _ Sidaamu Afoo Rosaancho ORG_files/learn.html"></iframe>
+   <p class="small">If the lesson does not display inside the frame, use the Open lesson link above to visit the source directly.</p>
+  </div>
+
+  <div class="panel">
+   <h3>My personal vocabulary notebook</h3>
+   <label>Sidaamu Afoo word</label>
+   <input id="word" placeholder="Sidaamu Afoo word...">
+   <label>English meaning</label>
+   <input id="meaning" placeholder="English meaning...">
+   <label>Example sentence</label>
+   <textarea id="sentence" placeholder="Write a Sidaamu Afoo sentence..."></textarea>
+   <button class="btn" onclick="addWord()">Add word</button>
+   <div id="notebook"></div>
+  </div>
+ </section>
+
+ <!-- DICTIONARY -->
+ <section class="page" id="dictionary">
+  <div class="hero">
+   <div class="tag">QAALE / DICTIONARY</div>
+   <h2>QAAMO Sidaama Dictionary</h2>
+   <p>Look up Sidaamu Afoo words and explore their meanings with the QAAMO academic dictionary.</p>
+   <p class="sidama">Sidaamu Afoo qaale hasiissanno? QAAMO giddo la''i!</p>
+   <a class="btn" href="https://qaamo.et/" target="_blank" rel="noopener">Open QAAMO Dictionary ↗</a>
+  </div>
+  <div class="panel">
+   <h3>Dictionary / Qaale</h3>
+   <p>Use the dictionary below to search for Sidaama words, English meanings and Amharic equivalents where available.</p>
+   <iframe class="large" id="dictionaryFrame" title="QAAMO Sidaama Dictionary" src="./Sidaamu Afoo Academy _ Sidaamu Afoo Rosaancho ORG_files/saved_resource.html" loading="lazy"></iframe>
+   <div class="note">
+    <strong>Note:</strong> Some websites do not allow their pages to appear inside another website. If the dictionary does not load here, select <strong>Open QAAMO Dictionary</strong> above to use it in a new tab.
+   </div>
+   <p class="small">Dictionary source: QAAMO — academic English, Amharic and Sidaama dictionary. Dictionary content and search services are provided by QAAMO.</p>
+  </div>
+ </section>
+
+ <!-- PRACTICE -->
+ <section class="page" id="practice">
+  <div class="hero"><div class="tag">SHAAKISHA</div><h2>Practice and tests</h2><p>Test your understanding of Sidaamu Afoo grammar and vocabulary.</p></div>
+  <div class="panel">
+   <h3>Grammar quiz</h3>
+   <div class="quiz"><p>1. What is the usual Sidaama word order?</p><button class="btn light" onclick="quiz(this,1,'SOV')">SOV</button><button class="btn light" onclick="quiz(this,1,'SVO')">SVO</button><div class="result"></div></div>
+   <div class="quiz"><p>2. How many basic vowel qualities are there?</p><button class="btn light" onclick="quiz(this,2,'5')">Five</button><button class="btn light" onclick="quiz(this,2,'3')">Three</button><div class="result"></div></div>
+   <div class="quiz"><p>3. Which case expresses possession?</p><button class="btn light" onclick="quiz(this,3,'genitive')">Genitive</button><button class="btn light" onclick="quiz(this,3,'allative')">Allative</button><div class="result"></div></div>
+   <div class="quiz"><p>4. Which is a documented negative proclitic?</p><button class="btn light" onclick="quiz(this,4,'di')">di=</button><button class="btn light" onclick="quiz(this,4,'la')">la=</button><div class="result"></div></div>
+   <button class="btn" onclick="showQuizScore()">Show score</button>
+   <p id="quizScore"></p>
+  </div>
+  <div class="panel">
+   <h3>Writing test</h3>
+   <p>Write a short paragraph about your family and school in Sidaamu Afoo. Ask a fluent speaker to correct your spelling and grammar.</p>
+   <textarea placeholder="Sidaamu Afoo giddo borreessi..."></textarea>
+  </div>
+ </section>
+
+ <!-- CULTURE -->
+ <section class="page" id="culture">
+  <div class="hero"><div class="tag">SIDAAМU AADAA</div><h2>Sidama culture and tradition</h2><p>Learn about Sidama heritage, community, traditional knowledge and cultural celebrations.</p></div>
+  <div class="panel">
+   <h3>Fichee-Chambalaalla</h3>
+   <p>Fichee-Chambalaalla is the Sidama New Year festival. It is an important celebration of community, family, renewal and cultural identity. It is recognized by UNESCO as intangible cultural heritage.</p>
+   <p>Learn the festival's traditional songs, food, preparations and community practices from elders and cultural knowledge holders.</p>
+   <a href="https://ich.unesco.org/en/RL/fichee-chambalaalla-new-year-festival-of-the-sidama-01054" target="_blank">Read the UNESCO cultural heritage page →</a>
+  </div>
+  <div class="panel">
+   <h3>Buurisame and community practices</h3>
+   <p>Explore traditional Sidama community practices, social relationships and shared responsibilities. Ask local elders about the meaning of practices in their area.</p>
+  </div>
+  <div class="panel">
+   <h3>Sidama traditional institutions</h3>
+   <p>Study customary institutions, leadership, conflict resolution and community decision-making. Historical terms should be understood in their proper cultural and historical context.</p>
+  </div>
+  <div class="panel">
+   <h3>Music, dance and oral literature</h3>
+   <p>Traditional songs, dance, poetry, storytelling and proverbs help preserve cultural memory. Learn local songs with permission from the people who share them.</p>
+  </div>
+  <div class="panel">
+   <h3>Food and agriculture</h3>
+   <p>Enset and other crops have important roles in Sidama agriculture and food traditions. Learn about traditional farming, food preparation, markets and local knowledge.</p>
+  </div>
+  <div class="panel">
+   <h3>Culture writing assignment</h3>
+   <p>Write about one Sidama cultural practice in Sidaamu Afoo. Explain its meaning and why it is important.</p>
+   <textarea placeholder="Sidaamu Afoo giddo borreessi..."></textarea>
+  </div>
+ </section>
+
+ <!-- ABOUT -->
+ <section class="page" id="about">
+  <div class="hero"><div class="tag">KONNI / ABOUT</div><h2>About the academy</h2><p>A digital learning resource for Sidaamu Afoo and Sidama culture.</p></div>
+  <div class="panel">
+   <h3>Project details</h3>
+   <p><strong>Project:</strong> Sidaamu Afoo Learning Academy</p>
+   <p><strong>Author:</strong> EPHREM AYELE</p>
+   <p><strong>Email:</strong> ephremayele173@gmail.com</p>
+   <p><strong>Goal:</strong> Support the learning and preservation of Sidaamu Afoo.</p>
+  </div>
+  <div class="panel">
+   <h3>Language learning resources</h3>
+   <p><a href="https://ethiolanguagebox.com/learn?from=English&amp;language=Sidaamu+Afoo&amp;topic=251" target="_blank">Ethio Language Box — 350 Sidaamu Afoo lessons</a></p>
+   <p><a href="https://qaamo.et/" target="_blank">QAAMO — Academic English, Amharic and Sidaama dictionary</a></p>
+   <p><a href="https://en.sewasew.com/p/sidaama-language" target="_blank">Encyclopaedia Aethiopica — Sidaama language</a></p>
+   <p><a href="https://www.acsu.buffalo.edu/~dryer/KawachiSidaama.pdf" target="_blank">Kazuhiro Kawachi — A Grammar of Sidaama</a></p>
+  </div>
+  <div class="note">
+   <strong>Language accuracy:</strong> Sidaamu Afoo has regional and spelling variation. Grammar descriptions are simplified for learners. Confirm vocabulary and example sentences with fluent speakers and academic dictionaries before using them as formal teaching material.
+  </div>
+ </section>
+
+ <footer>
+  <strong>Sidaamu Afoo Learning Academy</strong>
+  <p>Sidaamu Afoo rosate, hasawate, nabbawate, borreessate!</p>
+  <p>Created by EPHREM AYELE | ephremayele173@gmail.com</p>
+ </footer>
+</main>
+
+<script>
+const pageNames={
+ home:"Sidaamu Afoo Learning Academy",
+ speaking:"Haasawa / Speaking",
+ listening:"Macciishsha / Listening",
+ reading:"Nabbawa / Reading",
+ writing:"Borreessa / Writing",
+ grammar:"Seera / Grammar",
+ vocabulary:"Qaale / Vocabulary",
+ dictionary:"Qaale / Dictionary",
+ practice:"Shaakisha / Practice",
+ culture:"Sidama Culture",
+ about:"About the Academy"
+};
+
+function showPage(id){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.querySelectorAll(".nav-btn").forEach(b=>b.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ const button=document.querySelector('[data-page="'+id+'"]');
+ if(button)button.classList.add("active");
+ document.getElementById("pageTitle").textContent=pageNames[id]||id;
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+document.querySelectorAll(".nav-btn").forEach(button=>{
+ button.addEventListener("click",()=>showPage(button.dataset.page));
+});
+
+function toggle(button){
+ const lesson=button.closest(".lesson");
+ lesson.classList.toggle("open");
+ button.querySelector("span").textContent=lesson.classList.contains("open")?"−":"＋";
+}
+function searchGrammar(){
+ const q=document.getElementById("grammarSearch").value.toLowerCase();
+ document.querySelectorAll("#grammarLessons .lesson").forEach(item=>{
+  item.style.display=item.textContent.toLowerCase().includes(q)?"block":"none";
+ });
+}
+function answer(button,correct){
+ const result=button.parentElement.querySelector(".result");
+ result.textContent=correct?"Correct!":"Try again. Review the lesson.";
+ result.style.color=correct?"green":"#a33";
+}
+function loadVocabulary(){
+ const topic=document.getElementById("vocabSelect").value;
+ document.getElementById("vocabFrame").src=
+ "https://ethiolanguagebox.com/learn?from=English&language=Sidaamu+Afoo&topic="+topic;
+}
+function addWord(){
+ const word=document.getElementById("word").value.trim();
+ const meaning=document.getElementById("meaning").value.trim();
+ const sentence=document.getElementById("sentence").value.trim();
+ if(!word||!meaning){alert("Enter the Sidaamu Afoo word and its meaning.");return}
+ const entry=document.createElement("div");
+ entry.className="example";
+ const title=document.createElement("strong");
+ title.textContent=word+" — "+meaning;
+ const p=document.createElement("p");
+ p.textContent=sentence;
+ entry.appendChild(title);
+ entry.appendChild(p);
+ document.getElementById("notebook").appendChild(entry);
+ document.getElementById("word").value="";
+ document.getElementById("meaning").value="";
+ document.getElementById("sentence").value="";
+}
+const quizAnswers={1:"SOV",2:"5",3:"genitive",4:"di"};
+let quizResults={};
+function quiz(button,num,value){
+ const correct=quizAnswers[num]===value;
+ button.parentElement.querySelector(".result").textContent=correct?"Correct!":"Try again.";
+ quizResults[num]=correct;
+}
+function showQuizScore(){
+ let score=Object.values(quizResults).filter(Boolean).length;
+ document.getElementById("quizScore").textContent="Score: "+score+" out of 4.";
+}
+
+function getDone(){
+ try{return JSON.parse(localStorage.getItem("sidaamuLessons")||"[]")}catch(e){return []}
+}
+function updateProgress(){
+ const done=getDone();
+ const total=24;
+ const percent=Math.min(100,done.length/total*100);
+ document.getElementById("grammarProgress").style.width=percent+"%";
+ document.getElementById("grammarProgressText").textContent=done.length+" of "+total+" grammar lessons completed.";
+ document.getElementById("homeProgress").style.width=percent+"%";
+ document.getElementById("homeProgressText").textContent=done.length+" of "+total+" grammar lessons completed.";
+}
+document.querySelectorAll("#grammarLessons .lesson").forEach((lesson,index)=>{
+ const mark=document.createElement("button");
+ mark.className="btn light";
+ mark.textContent="Mark lesson complete";
+ mark.style.marginTop="12px";
+ mark.onclick=()=>{
+  const done=getDone();
+  if(!done.includes(index+1))done.push(index+1);
+  localStorage.setItem("sidaamuLessons",JSON.stringify(done));
+  mark.textContent="✓ Completed";
+  updateProgress();
+ };
+ lesson.querySelector(".lesson-body").appendChild(mark);
+});
+function restore(){
+ const done=getDone();
+ document.querySelectorAll("#grammarLessons .lesson").forEach((lesson,index)=>{
+  if(done.includes(index+1)){
+   lesson.querySelector(".lesson-body button:last-child").textContent="✓ Completed";
+  }
+ });
+ updateProgress();
+}
+restore();
+</script>
+
+
+</body></html>
